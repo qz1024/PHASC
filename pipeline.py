@@ -465,6 +465,15 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--tip-anti-diag-min",
+        type=float,
+        default=3.0,
+        help=(
+            "INV chrom-tip oneside: require SxS anti/background >= this "
+            "(Juicebox tip X; default: 3; <=0 disables)"
+        ),
+    )
+    parser.add_argument(
         "--tra-threads",
         type=int,
         default=0,
@@ -568,6 +577,7 @@ def main(argv: list[str] | None = None) -> int:
     ]
     if args.chromosomes:
         inv_cmd.extend(["--chromosomes", str(args.chromosomes)])
+    inv_cmd.extend(["--tip-anti-diag-min", str(args.tip_anti_diag_min)])
     if args.fasta:
         inv_cmd.extend(["--fasta", str(Path(args.fasta).expanduser().resolve())])
     if args.hic_alignments:

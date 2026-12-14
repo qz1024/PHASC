@@ -6563,23 +6563,14 @@ def original_detection_command(
         "--gcor_low_signal_frac",str(
             getattr(args,"gcor_low_signal_frac",0.0)
         ),
-        "--flip_improve_min",str(getattr(args,"flip_improve_min",0.0)),
-        "--flip_min_pos_scales",str(
-            getattr(args,"flip_min_pos_scales",2)
-        ),
-        "--gcor_strong_arm_min",str(
-            getattr(args,"gcor_strong_arm_min",0.5)
-        ),
-        "--small_inv_max_size",str(
-            getattr(args,"small_inv_max_size",1_000_000)
-        ),
-        "--small_rho_cutoff",str(getattr(args,"small_rho_cutoff",0.5)),
-        "--small_s_anti_diag_min",str(
-            getattr(args,"small_s_anti_diag_min",2.0)
-        ),
-        "--small_flip_improve_min",str(
-            getattr(args,"small_flip_improve_min",0.2)
-        ),
+        # use key=value so negative floats are not eaten as new flags
+        f"--flip_improve_min={getattr(args,'flip_improve_min',0.0)}",
+        f"--flip_min_pos_scales={getattr(args,'flip_min_pos_scales',2)}",
+        f"--gcor_strong_arm_min={getattr(args,'gcor_strong_arm_min',0.5)}",
+        f"--small_inv_max_size={getattr(args,'small_inv_max_size',1_000_000)}",
+        f"--small_rho_cutoff={getattr(args,'small_rho_cutoff',0.5)}",
+        f"--small_s_anti_diag_min={getattr(args,'small_s_anti_diag_min',2.0)}",
+        f"--small_flip_improve_min={getattr(args,'small_flip_improve_min',0.2)}",
         "--gap_oneside_min_frac","0.10",
         "--oneside_min_size","8000000",
         "--gcor_max_gap_bp","2000000",
@@ -6613,13 +6604,9 @@ def original_merge_command(script,args,merge_inputs,merge_dir):
         "--merge_overlap",str(args.merge_overlap),
         "--merge_gap",str(args.max_merge_gap),
         "--min_scale_support",str(args.min_support),
-        "--flip_improve_min",str(getattr(args,"flip_improve_min",0.0)),
-        "--flip_min_pos_scales",str(
-            getattr(args,"flip_min_pos_scales",2)
-        ),
-        "--tip_telomere_trim_bp",str(
-            getattr(args,"tip_telomere_trim_bp",200_000)
-        ),
+        f"--flip_improve_min={getattr(args,'flip_improve_min',0.0)}",
+        f"--flip_min_pos_scales={getattr(args,'flip_min_pos_scales',2)}",
+        f"--tip_telomere_trim_bp={getattr(args,'tip_telomere_trim_bp',200_000)}",
         ("--balance" if getattr(args,"balance",False) else "--no-balance"),
         "--multiscale_inputs"
     ]
